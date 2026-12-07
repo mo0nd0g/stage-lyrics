@@ -164,59 +164,9 @@ function reorderSong(fromId,toId){
 function render(){
   const s=setlist();
   if(!s){showHome();return;}
-    const row=document.createElement("div");
-    row.className="setlist-row";
-    row.dataset.setlistId=x.id;
 
-    const handle=document.createElement("span");
-    handle.className="setlist-drag-handle";
-    handle.textContent="⠿";
-    handle.title="Drag to reorder setlists";
-    handle.setAttribute("aria-label",`Drag ${x.name} to reorder`);
-    handle.draggable=true;
-    handle.addEventListener("dragstart",e=>{
-      e.dataTransfer.effectAllowed="move";
-      e.dataTransfer.setData("text/plain",x.id);
-      row.style.opacity=".45";
-    });
-    handle.addEventListener("dragend",()=>{row.style.opacity="1"});
-
-    const b=document.createElement("button");
-    b.type="button";
-    b.className="setlist-item"+(x.id===currentSet?" active":"");
-    b.textContent=x.name;
-    b.title=x.name;
-    b.onclick=()=>{currentSet=x.id;currentSong=x.songs[0]?.id||null;render()};
-
-    const controls=document.createElement("div");
-    controls.className="setlist-reorder-controls";
-    const up=document.createElement("button");
-    up.type="button";
-    up.textContent="▲";
-    up.title="Move setlist up";
-    up.setAttribute("aria-label",`Move ${x.name} up`);
-    up.disabled=index===0;
-    up.onclick=e=>{e.stopPropagation();if(index>0)reorderSetlist(x.id,data.setlists[index-1].id)};
-
-    const down=document.createElement("button");
-    down.type="button";
-    down.textContent="▼";
-    down.title="Move setlist down";
-    down.setAttribute("aria-label",`Move ${x.name} down`);
-    down.disabled=index===data.setlists.length-1;
-    down.onclick=e=>{e.stopPropagation();if(index<data.setlists.length-1)reorderSetlist(x.id,data.setlists[index+1].id)};
-
-    [up,down].forEach(control=>{
-      control.className="setlist-reorder-button";
-      control.style.opacity=control.disabled?".3":"1";
-      control.style.cursor=control.disabled?"default":"pointer";
-    });
-    controls.append(up,down);
-    row.append(handle,b,controls);
-    row.addEventListener("dragover",e=>{e.preventDefault();e.dataTransfer.dropEffect="move"});
-    row.addEventListener("drop",e=>{e.preventDefault();reorderSetlist(e.dataTransfer.getData("text/plain"),x.id)});
   $("songs").innerHTML="";
-  if(s){
+  if(s.songs.length){
     s.songs.forEach((x,index)=>{
       const row=document.createElement("div");
       row.className="song-row";
@@ -247,6 +197,7 @@ function render(){
       handle.addEventListener("dragend",()=>{row.style.opacity="1"});
 
       const b=document.createElement("button");
+      b.type="button";
       b.className="song-item"+(x.id===currentSong?" active":"");
       b.textContent=x.title;
       b.style.flex="1";
@@ -299,7 +250,6 @@ function render(){
 
       controls.append(up,down);
       row.append(handle,b,controls);
-
       row.addEventListener("dragover",e=>{
         e.preventDefault();
         e.dataTransfer.dropEffect="move";
@@ -308,17 +258,16 @@ function render(){
         e.preventDefault();
         reorderSong(e.dataTransfer.getData("text/plain"),x.id);
       });
-
       $("songs").append(row);
     });
   }else{
-    $("songs").innerHTML='<div class="empty">Create a setlist to begin.</div>';
+    $("songs").innerHTML='<div class="empty">No songs in this setlist yet. Use + to add your first song.</div>';
   }
 
-  const current=s?.songs.find(x=>x.id===currentSong);
-  if(!current&&s?.songs.length)currentSong=s.songs[0].id;
-  const active=s?.songs.find(x=>x.id===currentSong);
-  $("currentSetlistName").textContent=s?.name||"NO SETLIST";
+  const current=s.songs.find(x=>x.id===currentSong);
+  if(!current&&s.songs.length)currentSong=s.songs[0].id;
+  const active=s.songs.find(x=>x.id===currentSong);
+  $("currentSetlistName").textContent=s.name||"SETLIST";
   $("songTitle").textContent=active?.title||"No song selected";
   $("lyrics").textContent=active?.lyrics||"Add a song to get started.";
   $("stageSongName").textContent=active?.title||"STAGE LYRICS";
@@ -331,7 +280,6 @@ function render(){
   $("prevSong").disabled=!has;
   $("nextSong").disabled=!has;
 }
-
 
 function updateStageNavigation(){
   const songs=setlist()?.songs||[];
