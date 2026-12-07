@@ -38,3 +38,20 @@
 .home-backup-actions button{padding:8px 11px;font-size:11px;color:#999;background:#101010}
 .home-backup-actions button:hover{color:#fff}
 .home-saved-note{font-size:11px;color:#626262;text-align:right}
+
+@media(max-width:760px){
+  .home-screen{min-height:calc(100dvh - 60px);padding:22px 15px 26px}
+  .home-hero{padding:22px 8px 30px}
+  .home-logo-mark{width:65px;height:65px}
+  .home-wordmark{gap:8px}
+  .home-wordmark-stage,.home-wordmark-lyrics{font-size:34px}
+  .home-heading{align-items:flex-start}
+  .home-heading h1{font-size:19px}
+  .home-heading p{font-size:12px}
+  .create-setlist-button{padding:9px 11px;font-size:12px}
+  .home-setlists{grid-template-columns:1fr;gap:8px;padding:13px 0}
+  .home-setlist-card{padding:9px 8px}
+  .home-tools{align-items:flex-start;flex-direction:column}
+  .home-saved-note{text-align:left}
+  .home-backup-actions{width:100%;flex-wrap:wrap}
+}
