@@ -212,3 +212,8 @@ input:focus,textarea:focus,.lyrics-editor:focus{border-color:#8973b4}
 .install-help-link{padding:3px 0;border:0;border-radius:0;background:transparent;color:#9d91b7;font-size:11px;letter-spacing:.015em;text-decoration:underline;text-decoration-color:#6f6386;text-underline-offset:3px}
 .install-help-link:hover{color:#d8c8ff;border-color:transparent;background:transparent;box-shadow:none}
 @media(max-width:760px){.home-help-actions{justify-content:flex-start;gap:8px}.install-help-link{font-size:11px}}
+
+
+/* Match the Stage Mode song title to the navigation button labels */
+.stage-top #stageSongName{font-size:16px;font-weight:650;letter-spacing:0;color:#fff}
+@media(max-width:760px){.stage-top #stageSongName{font-size:13px}}
