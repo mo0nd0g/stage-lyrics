@@ -12,7 +12,6 @@
   <div class="top-actions">
     <button id="backHome" class="quiet hidden" type="button">← Setlists</button>
     <button id="installBtn" class="quiet hidden">Install app</button>
-    <button id="installHelpBtn" class="quiet" type="button" onclick="document.getElementById('installHelpDialog').showModal()">Install help</button>
     <button id="stageBtn" class="primary hidden">Stage mode</button>
   </div>
 </header>
@@ -43,7 +42,7 @@
         <button id="importBackup" class="control" type="button">Restore backup</button>
         <input id="backupFile" type="file" accept="application/json,.json" hidden>
       </div>
-      <span class="home-saved-note">Your songs and setlists are saved on this device.</span>
+      <div class="home-help-actions"><span class="home-saved-note">Your songs and setlists are saved on this device.</span><button id="installHelpBtn" class="install-help-link" type="button" onclick="document.getElementById('installHelpDialog').showModal()">How to install</button></div>
     </div>
   </section>
 </main>
