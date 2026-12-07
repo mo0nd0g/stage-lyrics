@@ -405,7 +405,7 @@ $("nextSong").onclick=()=>move(1);
 $("stagePrev").onclick=()=>move(-1);
 $("stageNext").onclick=()=>move(1);
 
-let speed=3;
+let speed=3,autoCollapsedMetronome=false;
 
 function stopScroll(){
   if(scrollTimer)clearInterval(scrollTimer);
@@ -422,6 +422,7 @@ function startScroll(){
   },40);
   $("scrollToggle").textContent="Pause scrolling";
   $("stageScroll").textContent="Pause scrolling";
+  if(!$("stageOverlay").hidden&&$("metronomePanel").open){autoCollapsedMetronome=true;$("metronomePanel").open=false;}
 }
 
 function toggleScroll(){scrollTimer?stopScroll():startScroll()}
@@ -486,7 +487,7 @@ function scheduleMetronome(){if(!metronomeRunning)return;const m=metronomeSettin
 async function startMetronome(){const x=song();if(!x)return;const m=metronomeSettings();if(!m.audio&&!m.visual){alert("Turn on sound or the visual beat first.");return}stopMetronome();try{if(m.audio){const C=window.AudioContext||window.webkitAudioContext;if(!C)throw new Error("Audio metronome is not supported in this browser.");if(!metronomeAudioContext||typeof metronomeAudioContext.createOscillator!=="function")metronomeAudioContext=new C();if(metronomeAudioContext.state==="suspended")await metronomeAudioContext.resume()}else{let origin=performance.now();metronomeAudioContext={get currentTime(){return (performance.now()-origin)/1000}}}metronomeRunning=true;metronomeBeatIndex=0;metronomeNextTime=metronomeAudioContext.currentTime+.04;$("metronomeStart").textContent="Stop metronome";scheduleMetronome()}catch(e){stopMetronome();alert(e.message||"Could not start the metronome.")}}
 function stopMetronome(){metronomeRunning=false;if(metronomeTimer)clearTimeout(metronomeTimer);metronomeTimer=null;if(metronomeVisualTimer)clearTimeout(metronomeVisualTimer);metronomeVisualTimer=null;$("metronomeBeat")?.classList.remove("active","first-beat");if($("metronomeStart"))$("metronomeStart").textContent="Start metronome"}
 $("metronomeStart").onclick=()=>metronomeRunning?stopMetronome():startMetronome();
-$("metronomePanel").addEventListener("toggle",()=>{if(!$("metronomePanel").open&&metronomeRunning)stopMetronome()});
+$("metronomePanel").addEventListener("toggle",()=>{if(!$("metronomePanel").open){const auto=autoCollapsedMetronome;autoCollapsedMetronome=false;if(metronomeRunning&&!auto)stopMetronome()}});
 
 let deferredPrompt=null;
 
