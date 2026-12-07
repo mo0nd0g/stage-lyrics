@@ -422,7 +422,15 @@ function startScroll(){
   },40);
   $("scrollToggle").textContent="Pause scrolling";
   $("stageScroll").textContent="Pause scrolling";
-  if(!$("stageOverlay").hidden&&$("metronomePanel").open){autoCollapsedMetronome=true;$("metronomePanel").open=false;}
+  if(!$("stageOverlay").hidden){
+    const panel=$("metronomePanel");
+    if(panel.open){
+      autoCollapsedMetronome=true;
+      panel.open=false;
+      panel.removeAttribute("open");
+      updateMetronomeCompactStop();
+    }
+  }
 }
 
 function toggleScroll(){scrollTimer?stopScroll():startScroll()}
