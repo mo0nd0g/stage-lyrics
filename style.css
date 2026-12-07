@@ -205,3 +205,10 @@ input:focus,textarea:focus,.lyrics-editor:focus{border-color:#8973b4}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+
+/* Keep installation guidance available without competing with primary actions */
+.home-help-actions{display:flex;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:wrap}
+.install-help-link{padding:3px 0;border:0;border-radius:0;background:transparent;color:#9d91b7;font-size:11px;letter-spacing:.015em;text-decoration:underline;text-decoration-color:#6f6386;text-underline-offset:3px}
+.install-help-link:hover{color:#d8c8ff;border-color:transparent;background:transparent;box-shadow:none}
+@media(max-width:760px){.home-help-actions{justify-content:flex-start;gap:8px}.install-help-link{font-size:11px}}
